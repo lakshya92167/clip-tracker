@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: clip-tracker
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    # The frontend admin password is embedded in the built JS.
+    # To change it, edit before building or redeploy.
